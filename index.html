@@ -1,55 +1,97 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070710">
-<meta name="description" content="DJ Angad Rock 2.0 — Bhojpuri DJ Bass Mix, trending remixes and nonstop dance energy.">
-<title>DJ Angad Rock 2.0 — Feel Every Beat</title>
-<style>
-:root{--bg:#070710;--panel:#10101d;--muted:#a6a6bb;--white:#f8f7ff;--cyan:#55e7ff;--violet:#9b7bff;--pink:#ff4fa3;--gold:#ffd36e}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.container{width:min(1160px,90%);margin:auto}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 12%,#6d38c72a,transparent 35%),radial-gradient(ellipse at 90% 34%,#00c8e51b,transparent 32%),radial-gradient(ellipse at 50% 100%,#d52d8020,transparent 38%)}
-.noise{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
-header{position:sticky;top:0;z-index:20;background:#080812c9;border-bottom:1px solid #ffffff12;backdrop-filter:blur(18px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.4px}.logo-mark{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));color:#080812;font-size:19px;box-shadow:0 0 28px #8c6dff55}.logo small{display:block;font-size:9px;letter-spacing:3px;color:var(--muted);font-weight:800}.logo strong{font-size:15px}.logo strong span{color:var(--cyan)}
-nav ul{display:flex;gap:30px;align-items:center;list-style:none;margin:0;padding:0;color:#c0bfd0;font-size:13px;font-weight:650}nav a:hover{color:var(--cyan)}.nav-cta{padding:10px 16px;border:1px solid #ffffff25;border-radius:99px;color:var(--white)}
-.hero{min-height:690px;display:flex;align-items:center;position:relative;padding:85px 0 90px}.hero:after{content:"";position:absolute;right:-180px;top:40px;width:600px;height:600px;border-radius:50%;border:1px solid #ffffff0c;box-shadow:0 0 0 45px #ffffff05,0 0 0 90px #ffffff03;pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;position:relative;z-index:1}.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid #55e7ff44;background:#55e7ff0d;border-radius:99px;padding:8px 13px;color:#b5f5ff;font-size:10px;letter-spacing:2px;font-weight:900;text-transform:uppercase}.live-dot{width:7px;height:7px;background:#52f3bd;border-radius:50%;box-shadow:0 0 12px #52f3bd}
-h1{font-size:clamp(52px,7.6vw,100px);line-height:.91;letter-spacing:-6px;margin:25px 0 20px;font-weight:1000}h1 .gradient{background:linear-gradient(100deg,#fff 3%,#9aefff 34%,#a78aff 67%,#ff83bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:530px;color:#b6b5c8;font-size:16px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:12px;font-weight:850;font-size:13px;transition:.25s;border:1px solid #ffffff26}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 32px #0008}.btn-main{background:linear-gradient(105deg,#50dff5,#8c73ff 58%,#ed5ca9);border:0;color:#080812}.btn-quiet{background:#ffffff08}
-.hero-note{margin-top:24px;color:#77778e;font-size:11px;letter-spacing:1px}
-.art{height:470px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:390px;height:390px;border-radius:50%;background:conic-gradient(from 20deg,#53e7ff,#9674ff,#ff56a8,#53e7ff);filter:blur(55px);opacity:.22;animation:pulse 5s ease-in-out infinite alternate}.vinyl-wrap{width:min(365px,80vw);aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#24243a,#090912);box-shadow:0 35px 90px #000b,0 0 0 1px #ffffff30,0 0 55px #8e73ff35}.vinyl{width:88%;height:88%;border-radius:50%;background:repeating-radial-gradient(circle at center,#0b0b13 0 5px,#242438 6px 7px,#10101a 8px 11px);border:1px solid #ffffff20;display:grid;place-items:center;position:relative;animation:rotate 18s linear infinite}.vinyl:before{content:"";position:absolute;inset:12%;border-radius:50%;border:1px solid #ffffff16}.vinyl:after{content:"";width:32%;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet) 55%,var(--pink));border:8px solid #11111c;box-shadow:0 0 35px #9a7bff77}.center-label{position:absolute;text-align:center;z-index:2;font-size:10px;font-weight:1000;letter-spacing:2px;color:#fff;text-shadow:0 2px 12px #000}.center-label b{display:block;font-size:20px;letter-spacing:0}.floating{position:absolute;padding:12px 15px;border:1px solid #ffffff22;border-radius:13px;background:#111120c9;backdrop-filter:blur(12px);box-shadow:0 15px 35px #0006;font-size:10px;letter-spacing:1.5px;font-weight:900}.float-one{top:55px;right:0;color:var(--cyan)}.float-two{bottom:65px;left:0;color:#ff8bc1}.equalizer{position:absolute;bottom:12px;display:flex;align-items:end;gap:5px;height:38px}.equalizer i{width:4px;border-radius:8px;background:linear-gradient(var(--cyan),var(--pink));animation:bars .8s ease-in-out infinite alternate}.equalizer i:nth-child(3n){animation-delay:.25s}.equalizer i:nth-child(2n){animation-delay:.5s}
-@keyframes rotate{to{transform:rotate(360deg)}}@keyframes bars{to{height:6px}}@keyframes pulse{to{transform:scale(1.12);opacity:.32}}
-.section{padding:95px 0}.section-top{text-align:center;margin-bottom:42px}.overline{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:950;text-transform:uppercase}.section h2{font-size:clamp(30px,4.5vw,48px);letter-spacing:-1.8px;line-height:1.1;margin:10px 0}.section-top p{color:var(--muted);font-size:14px;margin:0}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:27px 25px;border-radius:18px;border:1px solid #ffffff13;background:linear-gradient(145deg,#171727b8,#0c0c17d9);transition:.25s;position:relative;overflow:hidden}.feature:hover{transform:translateY(-6px);border-color:#6feaff66}.feature:after{content:"";position:absolute;width:120px;height:120px;right:-60px;top:-60px;border-radius:50%;background:#6b65ff20;filter:blur(20px)}.feature-icon{width:47px;height:47px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#55e7ff20,#a27cff28);color:var(--cyan);font-size:22px;margin-bottom:19px}.feature h3{font-size:17px;margin:0 0 8px}.feature p{font-size:13px;color:var(--muted);margin:0}
-.channel{padding:0 0 95px}.channel-card{position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:25px;padding:55px 25px;text-align:center;background:radial-gradient(ellipse at 50% -20%,#8e68ff45,transparent 65%),linear-gradient(135deg,#151326,#0c0d18)}.channel-card:before,.channel-card:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff0d;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}.channel-card:after{width:390px;height:390px}.play{width:58px;height:58px;border-radius:18px;background:#ff365d;display:grid;place-items:center;margin:0 auto 18px;font-size:24px;box-shadow:0 10px 35px #ff365d44}.channel-card h2{font-size:clamp(27px,4vw,43px);letter-spacing:-1.5px;margin:9px 0}.channel-card p{max-width:620px;margin:0 auto 25px;color:var(--muted);font-size:14px}.channel-card>*{position:relative;z-index:1}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.about-copy p{color:var(--muted);font-size:14px}.about-panel{padding:30px;border-radius:20px;border:1px solid #ffffff17;background:#11111f}.about-panel h3{margin:0 0 10px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tag{padding:7px 11px;border:1px solid #ffffff20;border-radius:99px;color:#d5d4e4;font-size:11px}
-footer{border-top:1px solid #ffffff14;padding:27px 0;color:#77778e;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer-brand{color:#d9d8e8;font-weight:900;letter-spacing:1px}
-@media(max-width:800px){.hero-grid{grid-template-columns:1fr}.hero{padding:65px 0 45px}.art{height:370px}.float-one{right:3%}.features{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr}.section{padding:72px 0}h1{letter-spacing:-3px}nav ul{gap:14px;font-size:11px}}
-@media(max-width:520px){.nav{height:66px}.logo strong{font-size:12px}nav ul li:nth-child(2),nav ul li:nth-child(3){display:none}.hero{padding-top:54px}.art{height:315px}.vinyl-wrap{width:275px}.float-one{top:20px}.float-two{bottom:20px}.hero-copy{font-size:14px}.btn{padding:12px 15px}.section{padding:62px 0}.channel-card{padding:42px 18px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DJ Angad Rock 2.0 — Bhojpuri DJ Bass Mix, Vibration Mix, Dance Mix aur naye DJ songs.">
+  <meta name="keywords" content="DJ Angad Rock 2.0, Bhojpuri DJ Mix, Bass Mix, Vibration Mix, Dance Mix">
+  <meta name="author" content="DJ Angad Rock 2.0">
+  <meta name="theme-color" content="#080b14">
+  <title>DJ Angad Rock 2.0 | Official DJ Music</title>
+  <style>
+    :root{--bg:#080b14;--panel:#111827;--blue:#22d3ee;--gold:#fbbf24;--muted:#aab4c5;--white:#f8fafc}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 80% 0%,#12334a 0,transparent 32%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:5;background:#080b14eF;border-bottom:1px solid #263246;backdrop-filter:blur(12px)}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+    .brand{font-weight:900;letter-spacing:.5px;font-size:19px}.brand span{color:var(--blue)}
+    .navlinks{display:flex;gap:20px;color:#d5deeb;font-size:14px}.navlinks a:hover{color:var(--blue)}
+    .hero{padding:88px 0 76px;text-align:center}
+    .tag{display:inline-block;border:1px solid #1c7184;color:var(--blue);padding:6px 14px;border-radius:99px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(38px,8vw,76px);line-height:1.05;margin:22px 0 14px;font-weight:950;letter-spacing:-2px}
+    h1 em{font-style:normal;color:var(--gold);text-shadow:0 0 25px #fbbf2440}
+    .lead{max-width:650px;margin:0 auto;color:var(--muted);font-size:17px}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-block;padding:13px 21px;border-radius:10px;font-weight:800;background:var(--blue);color:#04111a}
+    .btn.secondary{background:transparent;color:var(--white);border:1px solid #526176}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    section{padding:55px 0}.section-title{text-align:center;font-size:30px;margin:0 0 10px}
+    .sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:620px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(145deg,#151f30,#0e1421);border:1px solid #26364b;border-radius:16px;padding:23px}
+    .icon{font-size:27px}.card h3{margin:12px 0 6px}.card p{color:var(--muted);margin:0;font-size:14px}
+    .youtube{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:linear-gradient(110deg,#102c3c,#171a2c);border:1px solid #24546a;border-radius:18px;padding:28px}
+    .youtube h2{margin:0 0 6px}.youtube p{margin:0;color:var(--muted)}
+    .ytbtn{background:#ff3030;color:white}
+    .about{max-width:760px;margin:auto;text-align:center;color:var(--muted)}
+    footer{border-top:1px solid #263246;padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+    .small{font-size:12px;color:#7f8da3;margin-top:18px}
+    @media(max-width:720px){.navlinks{gap:10px;font-size:12px}.grid{grid-template-columns:1fr}.hero{padding:66px 0 55px}.youtube{align-items:flex-start}}
+  </style>
 </head>
 <body>
-<div class="noise"></div>
-<header><div class="container nav">
-<a class="logo" href="#home"><span class="logo-mark">♫</span><span><strong>DJ <span>ANGAD ROCK</span> 2.0</strong><small>OFFICIAL MUSIC HUB</small></span></a>
-<nav aria-label="Main navigation"><ul><li><a href="#home">HOME</a></li><li><a href="#vibe">THE VIBE</a></li><li><a href="#about">ABOUT</a></li><li><a class="nav-cta" href="https://www.youtube.com/@AngadBabu-01" target="_blank" rel="noopener">YOUTUBE ↗</a></li></ul></nav>
-</div></header>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#home">DJ <span>ANGAD ROCK 2.0</span></a>
+      <div class="navlinks"><a href="#home">Home</a><a href="#music">Music</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    </nav>
+  </div>
+</header>
 <main>
-<section class="hero" id="home"><div class="container hero-grid">
-<div><div class="pill"><span class="live-dot"></span> THE SOUND OF THE NEXT LEVEL</div>
-<h1>FEEL THE<br><span class="gradient">BASS.</span><br>LIVE THE BEAT.</h1>
-<p class="hero-copy">Welcome to the official world of DJ Angad Rock 2.0. Bhojpuri DJ Bass Mix, fresh remixes and high-energy dance vibes — made to turn every moment into a celebration.</p>
-<div class="hero-actions"><a class="btn btn-main" href="https://www.youtube.com/@AngadBabu-01" target="_blank" rel="noopener">▶ &nbsp; EXPLORE THE MUSIC</a><a class="btn btn-quiet" href="#vibe">DISCOVER THE VIBE &nbsp; ↓</a></div>
-<div class="hero-note">BHOJPURI MIXES &nbsp; • &nbsp; HEAVY BASS &nbsp; • &nbsp; NONSTOP ENERGY</div></div>
-<div class="art"><div class="halo"></div><div class="vinyl-wrap"><div class="vinyl"></div><div class="center-label"><b>ANGAD</b>ROCK 2.0</div></div><div class="floating float-one">⚡ BASS MODE: ON</div><div class="floating float-two">♫ FEEL EVERY BEAT</div><div class="equalizer"><i style="height:17px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:36px"></i><i style="height:15px"></i><i style="height:28px"></i><i style="height:20px"></i><i style="height:33px"></i><i style="height:14px"></i><i style="height:25px"></i><i style="height:18px"></i></div></div>
-</div></section>
-<section class="section" id="vibe"><div class="container"><div class="section-top"><div class="overline">THE ANGAD ROCK EXPERIENCE</div><h2>More Than Music. It's A Vibe.</h2><p>Turn up the volume and find your rhythm.</p></div>
-<div class="features"><article class="feature"><div class="feature-icon">♫</div><h3>Bhojpuri DJ Mix</h3><p>Popular Bhojpuri sounds with powerful DJ-style bass and dance energy.</p></article><article class="feature"><div class="feature-icon">✦</div><h3>Trending Remixes</h3><p>Fresh remix vibes and energetic mixes for music lovers.</p></article><article class="feature"><div class="feature-icon">◉</div><h3>Nonstop Party Beats</h3><p>High-energy sounds to bring the celebration mood wherever you are.</p></article></div>
-</div></section>
-<section class="channel"><div class="container"><div class="channel-card"><div class="play">▶</div><div class="overline">YOUR NEXT TRACK IS WAITING</div><h2>Enter The World Of <span class="gradient">DJ Angad Rock</span></h2><p>Catch the latest uploads, DJ mixes and music updates on the official YouTube channel. Subscribe and be part of the beat family.</p><a class="btn btn-main" href="https://www.youtube.com/@AngadBabu-01" target="_blank" rel="noopener">VISIT OFFICIAL YOUTUBE ↗</a></div></div></section>
-<section class="section" id="about"><div class="container about-grid"><div class="about-copy"><div class="overline">WHO WE ARE</div><h2>Built For The Love Of Music.</h2><p>DJ Angad Rock 2.0 is a music space for listeners who love Bhojpuri DJ mixes, bass-heavy remixes and dance-floor energy. Explore the channel and stay connected with every new beat.</p></div><div class="about-panel"><h3>THE SIGNATURE SOUND</h3><p style="color:var(--muted);font-size:13px">Big beats. Bold energy. Music that brings people together.</p><div class="tags"><span class="tag">BHOJPURI DJ</span><span class="tag">BASS MIX</span><span class="tag">TRENDING REMIX</span><span class="tag">DANCE MUSIC</span><span class="tag">PARTY VIBES</span></div></div></div></section>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <span class="tag">Official DJ Music Website</span>
+      <h1>DJ ANGAD<br><em>ROCK 2.0</em></h1>
+      <p class="lead">Bhojpuri DJ Bass Mix • Vibration Mix • Dance Mix<br>Har beat mein energy, har track mein apna style!</p>
+      <div class="actions">
+        <a class="btn" href="https://www.youtube.com/@AngadBabu-01" target="_blank" rel="noopener">▶ YouTube Channel</a>
+        <a class="btn secondary" href="#music">Explore Music</a>
+      </div>
+      <p class="small">Official page of DJ Angad Rock 2.0</p>
+    </div>
+  </section>
+
+  <section id="music">
+    <div class="wrap">
+      <h2 class="section-title">Our Music Zone</h2>
+      <p class="sub">Naye Bhojpuri DJ songs, hard bass, vibration aur dance mixes ke liye YouTube channel visit karein.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">🔊</div><h3>Hard Bass Mix</h3><p>Powerful bass feel aur energetic DJ sound.</p></article>
+        <article class="card"><div class="icon">🎚️</div><h3>Vibration Mix</h3><p>Road show aur dance ke liye vibration-style mixes.</p></article>
+        <article class="card"><div class="icon">🎶</div><h3>Bhojpuri Dance Mix</h3><p>Latest Bhojpuri tracks ke DJ dance versions.</p></article>
+      </div>
+      <div class="actions"><a class="btn" href="https://www.youtube.com/@AngadBabu-01" target="_blank" rel="noopener">Listen on YouTube</a></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2 class="section-title">About DJ Angad Rock 2.0</h2>
+      <p class="about">DJ Angad Rock 2.0 par aapko Bhojpuri DJ Bass Mix, Vibration Mix aur Dance Mix content milega. Naye uploads aur updates ke liye hamare official YouTube channel ko subscribe karein.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="youtube">
+        <div><h2>Stay Connected</h2><p>Latest DJ songs aur naye mixes ke liye YouTube par judein.</p></div>
+        <a class="btn ytbtn" href="https://www.youtube.com/@AngadBabu-01" target="_blank" rel="noopener">Visit YouTube</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="container footer-row"><span class="footer-brand">DJ ANGAD ROCK 2.0</span><span>© <span id="year"></span> Made for music lovers. All music rights belong to their respective owners.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+<footer><div class="wrap">© <span id="year">2026</span> DJ Angad Rock 2.0. All rights reserved.</div></footer>
+</body>
+</html>
