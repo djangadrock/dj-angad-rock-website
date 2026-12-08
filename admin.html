@@ -30,6 +30,7 @@ button{background:#e9ae26;color:#111;font-weight:bold;border:0}
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
 <button onclick="login()">LOGIN</button>
+ <button onclick="forgotPassword()">FORGOT PASSWORD?</button>
 <p id="loginStatus"></p>
 </div>
 
@@ -201,6 +202,27 @@ db.auth.onAuthStateChange((event,session)=>{
 });
 
 checkLogin();
+ async function forgotPassword(){
+ const email=document.getElementById("email").value.trim();
+ const msg=document.getElementById("loginStatus");
+
+ if(!email){
+  msg.textContent="Pehle apna Admin Email likho.";
+  return;
+ }
+
+ msg.textContent="Sending reset link...";
+
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo: location.origin + location.pathname
+ });
+
+ if(error){
+  msg.textContent=error.message;
+ }else{
+  msg.textContent="Password reset link Gmail par bhej diya gaya hai. Inbox aur Spam check karo.";
+ }
+ }
 </script>
 </body>
 </html>
