@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Angad Rock - Admin Panel</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{margin:0;background:#080b14;color:white;font-family:Arial;padding:20px}
+.wrap{max-width:650px;margin:auto}
+h1{color:#f5c542;text-align:center}
+.card{background:#151c2b;padding:20px;border-radius:15px;margin:18px 0}
+input,button{box-sizing:border-box;width:100%;padding:13px;margin:8px 0;border-radius:8px;border:1px solid #444;background:#222b3b;color:white}
+button{background:#e9ae26;color:#111;font-weight:bold;border:0}
+.song{border-bottom:1px solid #444;padding:12px 0}
+.song img{width:65px;height:65px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:10px}
+.delete{background:#b83232;color:white}
+#app{display:none}
+#status{color:#f5c542;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>DJ ANGAD ROCK 2.0</h1>
+<p style="text-align:center">OFFICIAL ADMIN PANEL</p>
+
+<div class="card" id="login">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="loginStatus"></p>
+</div>
+
+<div id="app">
+<div class="card">
+<h2>Upload New Song</h2>
+<input id="title" placeholder="Song Title">
+<input id="artist" placeholder="Artist Name">
+<label>MP3 Song File</label>
+<input id="audio" type="file" accept="audio/*">
+<label>Thumbnail Image</label>
+<input id="thumb" type="file" accept="image/*">
+<button onclick="uploadSong()">UPLOAD SONG</button>
+<p id="status"></p>
+</div>
+
+<div class="card">
+<h2>Uploaded Songs</h2>
+<div id="songs">Loading...</div>
+<button onclick="logout()">LOGOUT</button>
+</div>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://zkxlfxmbadqrbqrlopkm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_-sSkdomZbUOWcJ5UoGAgGw_2EYWm86E";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const ADMIN_EMAIL = "angadbabu23@gmail.com";
+
+async function checkLogin(){
+ const {data:{session}} = await db.auth.getSession();
+ if(session && session.user.email === ADMIN_EMAIL){
+  showApp();
+ }else{
+  document.getElementById("login").style.display="block";
+  document.getElementById("app").style.display="none";
+ }
+}
+
+function showApp(){
+ document.getElementById("login").style.display="none";
+ document.getElementById("app").style.display="block";
+ loadSongs();
+}
+
+async function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("loginStatus");
+ msg.textContent="Logging in...";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){msg.textContent=error.message;return;}
+ if(data.user.email!==ADMIN_EMAIL){
+  await db.auth.signOut();
+  msg.textContent="Access denied: Admin only.";
+  return;
+ }
+ msg.textContent="";
+ showApp();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+async function uploadSong(){
+ const title=document.getElementById("title").value.trim();
+ const artist=document.getElementById("artist").value.trim();
+ const audio=document.getElementById("audio").files[0];
+ const thumb=document.getElementById("thumb").files[0];
+ const status=document.getElementById("status");
+
+ if(!title || !audio){status.textContent="Song title aur MP3 file zaroori hain.";return;}
+
+ status.textContent="Uploading...";
+ const id=crypto.randomUUID();
+ const audioPath=id+"-"+audio.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+ const {error:audioError}=await db.storage.from("songs").upload(audioPath,audio);
+ if(audioError){status.textContent="Audio error: "+audioError.message;return;}
+
+ let thumbPath=null;
+ if(thumb){
+  thumbPath="thumbnails/"+id+"-"+thumb.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const {error:thumbError}=await db.storage.from("songs").upload(thumbPath,thumb);
+  if(thumbError){
+   await db.storage.from("songs").remove([audioPath]);
+   status.textContent="Thumbnail error: "+thumbError.message;
+   return;
+  }
+ }
+
+ const {error:saveError}=await db.from("tracks").insert({
+  title:title,
+  artist:artist,
+  audio_path:audioPath,
+  thumbnail_path:thumbPath
+ });
+
+ if(saveError){
+  await db.storage.from("songs").remove([audioPath]);
+  if(thumbPath) await db.storage.from("songs").remove([thumbPath]);
+  status.textContent="Database error: "+saveError.message;
+  return;
+ }
+
+ status.textContent="Song uploaded successfully!";
+ document.getElementById("title").value="";
+ document.getElementById("artist").value="";
+ document.getElementById("audio").value="";
+ document.getElementById("thumb").value="";
+ loadSongs();
+}
+
+async function loadSongs(){
+ const box=document.getElementById("songs");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("tracks").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent=error.message;return;}
+ if(!data.length){box.textContent="Abhi koi song upload nahi hua.";return;}
+
+ box.innerHTML="";
+ data.forEach(song=>{
+  const audioUrl=db.storage.from("songs").getPublicUrl(song.audio_path).data.publicUrl;
+  const thumbUrl=song.thumbnail_path
+   ? db.storage.from("songs").getPublicUrl(song.thumbnail_path).data.publicUrl
+   : "";
+  const item=document.createElement("div");
+  item.className="song";
+  const img=document.createElement("img");
+  if(thumbUrl) img.src=thumbUrl;
+  img.alt="Thumbnail";
+  const name=document.createElement("strong");
+  name.textContent=song.title;
+  const artist=document.createElement("p");
+  artist.textContent=song.artist||"";
+  const play=document.createElement("audio");
+  play.controls=true;
+  play.src=audioUrl;
+  play.style.width="100%";
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="DELETE SONG";
+  del.onclick=()=>deleteSong(song.id,song.audio_path,song.thumbnail_path);
+  item.append(img,name,artist,play,del);
+  box.appendChild(item);
+ });
+}
+
+async function deleteSong(id,audioPath,thumbPath){
+ if(!confirm("Kya tum ye song delete karna chahte ho?"))return;
+ const paths=[audioPath];
+ if(thumbPath) paths.push(thumbPath);
+ const {error:removeError}=await db.storage.from("songs").remove(paths);
+ if(removeError){alert(removeError.message);return;}
+ const {error}=await db.from("tracks").delete().eq("id",id);
+ if(error){alert(error.message);return;}
+ loadSongs();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  document.getElementById("app").style.display="none";
+  document.getElementById("login").style.display="block";
+ }
+});
+
+checkLogin();
+</script>
+</body>
+</html>
